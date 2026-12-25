@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AmpliFi Wealth Services | Long-Term Care, Life Insurance &amp; Lifetime Income</title>
-    <meta name="description" content="AmpliFi Wealth Services helps families protect retirement savings with Long-Term Care planning, 35-year term life insurance with living benefits, and guaranteed lifetime income. Call 603-204-3136.">
+    <title>AmpliFi Wealth Services | Long-Term Care, Guaranteed Income &amp; Life Insurance</title>
+    <meta name="description" content="AmpliFi Wealth Services helps families plan for long-term care, guaranteed lifetime income, and life insurance with living benefits. Call 603-204-3136.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -21,7 +21,6 @@
             --gray: #555555;
             --green-accent: #2e7d32;
             --header-h: 108px;
-            /* Exact logo palette sampled from images/logo.png */
             --logo-teal: #1da8b8;
             --logo-green: #42ba88;
             --logo-gold: #fec54e;
@@ -30,10 +29,9 @@
             --amber-ink: #7a4e00;
             --coral-ink: #8a3d28;
             --green-ink: #0b5f45;
-            /* Soft pastels derived from the logo hues */
             --pastel-ltc: #d4f3f6;
-            --pastel-life: #fde4dc;
             --pastel-income: #fff3c9;
+            --pastel-life: #fde4dc;
             --pastel-estate: #d8f0e4;
             --pastel-services: #e4eef6;
             --pastel-join: #e7f6ef;
@@ -52,8 +50,8 @@
         .logo { display: flex; flex-direction: column; align-items: flex-start; flex-shrink: 0; }
         .logo img { height: 78px; width: auto; object-fit: contain; }
         nav { flex: 1; }
-        nav ul { display: flex; list-style: none; gap: 1.15rem; justify-content: center; flex-wrap: wrap; }
-        nav a { text-decoration: none; color: var(--charcoal); font-weight: 600; font-size: 0.88rem; transition: color 0.25s; white-space: nowrap; }
+        nav ul { display: flex; list-style: none; gap: 1.05rem; justify-content: center; flex-wrap: wrap; }
+        nav a { text-decoration: none; color: var(--charcoal); font-weight: 600; font-size: 0.86rem; transition: color 0.25s; white-space: nowrap; }
         nav a:hover, nav a:focus-visible { color: var(--teal-primary); }
         .header-cta-group { display: flex; gap: 0.65rem; align-items: center; flex-shrink: 0; }
         .header-icon-btn { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.25s, box-shadow 0.25s; }
@@ -75,7 +73,7 @@
         .hero-content { text-align: center; max-width: 1040px; margin: 0 auto; }
         .hero h1 { font-size: clamp(2rem, 4vw, 3.05rem); color: var(--white); line-height: 1.22; margin-bottom: 1.05rem; }
         .hero h1 em { color: var(--gold); font-style: normal; }
-        .hero-subtitle { font-size: 1.22rem; color: rgba(255,255,255,0.9); margin-bottom: 1.35rem; max-width: 860px; margin-left: auto; margin-right: auto; }
+        .hero-subtitle { font-size: 1.22rem; color: rgba(255,255,255,0.92); margin-bottom: 1.35rem; max-width: 860px; margin-left: auto; margin-right: auto; }
         .hero-actions { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; margin-bottom: 0.4rem; }
         .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 0.9rem 1.55rem; transition: transform 0.2s, background 0.2s, color 0.2s; }
         .btn:hover { transform: translateY(-1px); }
@@ -88,93 +86,61 @@
         .stat-group { background: rgba(255,255,255,0.1); padding: 1.25rem 1rem; text-align: center; border-top: 3px solid var(--gold); }
         .stat-label-top { color: var(--gold); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; font-weight: 700; }
         .stat-number { font-family: 'Playfair Display', serif; font-size: 1.85rem; color: var(--white); font-weight: 600; line-height: 1.1; }
-        .stat-label { color: rgba(255,255,255,0.85); font-size: 0.86rem; margin-top: 0.35rem; }
+        .stat-label { color: rgba(255,255,255,0.88); font-size: 0.86rem; margin-top: 0.35rem; }
         .stat-text { color: var(--white); font-size: 0.95rem; font-weight: 600; line-height: 1.4; }
 
-        .section { padding: 4rem 1.5rem; scroll-margin-top: calc(var(--header-h) + 8px); }
-        .hero, .join-team, .contact, footer { scroll-margin-top: calc(var(--header-h) + 8px); }
+        .section { padding: 4rem 1.5rem; }
+        .hero, .join-team, .contact, footer { scroll-margin-top: 0; }
         .section-container { max-width: 1200px; margin: 0 auto; }
-        .section-header { margin-bottom: 1.8rem; }
+        .section-header { margin-bottom: 1.35rem; }
         .section-kicker { color: var(--teal-primary); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.45rem; }
         .section-header h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); color: var(--teal-dark); margin-bottom: 0.55rem; line-height: 1.25; }
-        .section-header p { color: var(--gray); max-width: 760px; }
-        .section-header.light h2, .section-header.light p { color: var(--white); }
-        .section-header.light .section-kicker { color: var(--gold); }
-        .section-header.light p { color: rgba(255,255,255,0.82); }
+        .section-header p { color: var(--charcoal); max-width: 820px; }
 
-        .punchline-gold { background: var(--logo-gold); padding: 1.25rem 1.5rem; margin-bottom: 1.65rem; }
-        .punchline-gold p { font-size: 1.2rem; color: var(--charcoal); font-weight: 600; line-height: 1.45; text-align: center; }
-        .punchline-gold strong { font-weight: 800; }
-
-        .problem-statement { background: rgba(255,255,255,0.12); padding: 1.25rem 1.5rem; margin-bottom: 1.65rem; border-left: 4px solid var(--gold); }
-        .problem-statement p { font-size: 1.18rem; color: var(--white); font-weight: 600; line-height: 1.45; }
-        .problem-statement strong { color: var(--gold); font-weight: 800; }
-        .problem-statement-dark { background: var(--teal-dark); padding: 1.25rem 1.5rem; margin-bottom: 1.65rem; border-left: 4px solid var(--gold); }
-        .problem-statement-dark p { font-size: 1.18rem; color: var(--white); font-weight: 600; line-height: 1.45; }
-        .problem-statement-dark strong { color: var(--gold); font-weight: 800; }
+        .did-you-know { background: var(--logo-gold); padding: 1.15rem 1.4rem; margin-bottom: 1.1rem; }
+        .did-you-know p { font-size: 1.16rem; color: var(--charcoal); font-weight: 600; line-height: 1.45; text-align: center; }
+        .did-you-know strong { font-weight: 800; }
+        .section-problem { background: var(--white); padding: 1.2rem 1.4rem; margin-bottom: 1.1rem; border-left: 4px solid var(--logo-teal); box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+        .section-problem p { font-size: 1.12rem; color: var(--charcoal); font-weight: 600; line-height: 1.5; }
+        .whats-plan { background: var(--teal-dark); padding: 1.2rem 1.4rem; margin-bottom: 1.7rem; }
+        .whats-plan .plan-label { color: var(--gold); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.35rem; }
+        .whats-plan p { color: var(--white); font-size: 1.18rem; font-weight: 700; line-height: 1.4; }
+        .section-cta { margin-top: 1.8rem; background: var(--teal-dark); padding: 1.4rem 1.5rem; text-align: center; }
+        .section-cta p { color: var(--white); font-size: 1.12rem; font-weight: 600; line-height: 1.5; margin-bottom: 0.85rem; }
+        .section-cta-links { display: flex; gap: 1.1rem; justify-content: center; flex-wrap: wrap; }
+        .section-cta p a, .section-cta-links a { color: var(--gold); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+        .section-cta p a:hover, .section-cta p a:focus-visible, .section-cta-links a:hover, .section-cta-links a:focus-visible { color: var(--white); }
 
         .ltc { background: var(--pastel-ltc); border-top: 6px solid var(--logo-teal); }
-        .ltc-intro-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.5rem; margin-bottom: 1.8rem; }
-        .card { background: var(--white); padding: 1.6rem; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
-        .card h3 { color: var(--teal-dark); font-size: 1.35rem; margin-bottom: 0.8rem; }
-        .card p, .card li { color: var(--gray); }
-        .adl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin: 1rem 0; }
-        .adl-chip { background: #eefafb; color: var(--teal-dark); font-weight: 700; font-size: 0.9rem; text-align: center; padding: 0.7rem 0.4rem; border-bottom: 3px solid var(--logo-teal); }
-        .why-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-        .why-stat { background: linear-gradient(135deg, var(--teal-dark), var(--teal-primary)); color: var(--white); padding: 1.15rem; }
-        .why-stat .big { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); line-height: 1; margin-bottom: 0.4rem; }
-        .condition-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
-        .condition-list span { background: rgba(0,96,100,0.08); color: var(--teal-dark); font-size: 0.86rem; font-weight: 700; padding: 0.35rem 0.7rem; }
-
-        .who-pays { margin-top: 0.4rem; }
-        .who-pays h3 { color: var(--teal-dark); font-size: 1.45rem; margin-bottom: 1rem; }
-        .pay-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-        .pay-card { background: var(--white); padding: 1.35rem 1.4rem; border-left: 4px solid var(--gold-dark); box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
-        .pay-card h4 { color: var(--teal-dark); font-size: 1.12rem; margin-bottom: 0.45rem; }
-        .pay-card .myth { color: var(--amber-ink); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
-        .pay-card p { color: var(--gray); font-size: 0.98rem; }
-
-        .cash-plan { margin-top: 2rem; background: var(--teal-dark); color: var(--white); padding: 2rem 1.6rem; }
-        .cash-plan h3 { color: var(--gold); font-size: 1.55rem; margin-bottom: 0.4rem; }
-        .cash-plan > p { color: rgba(255,255,255,0.82); margin-bottom: 1.3rem; }
-        .cash-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-        .cash-card { background: rgba(255,255,255,0.07); padding: 1.25rem; border-top: 3px solid var(--gold); }
-        .cash-card h4 { color: var(--gold); font-size: 1.08rem; margin-bottom: 0.45rem; }
-        .cash-card p { color: rgba(255,255,255,0.88); font-size: 0.98rem; }
-
-        .protection { background: var(--pastel-life); color: var(--charcoal); border-top: 6px solid var(--logo-coral); }
-        .protection .section-header h2 { color: var(--teal-dark); }
-        .protection .section-header p { color: var(--gray); }
-        .protection .section-kicker { color: var(--coral-ink); }
-        .protection .problem-statement { background: var(--white); border-left-color: var(--logo-coral); }
-        .protection .problem-statement p { color: var(--charcoal); }
-        .protection .problem-statement strong { color: var(--coral-ink); }
-        .problem-box { background: var(--white); padding: 1.55rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
-        .problem-box h3 { color: var(--teal-dark); font-size: 1.35rem; margin-bottom: 0.75rem; }
-        .problem-box ul { list-style: none; }
-        .problem-box li { padding: 0.4rem 0; padding-left: 1.25rem; position: relative; font-size: 1.02rem; color: var(--charcoal); }
-        .problem-box li::before { content: '•'; position: absolute; left: 0; color: var(--logo-coral); }
-        .solution-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-        .solution-card { background: var(--teal-dark); padding: 1.55rem; border-left: 3px solid var(--logo-gold); }
-        .solution-card h4 { color: var(--gold); font-size: 1.22rem; margin-bottom: 0.75rem; }
-        .solution-card p { color: rgba(255,255,255,0.92); font-size: 1.02rem; margin-bottom: 0.75rem; }
-        .solution-card ul { list-style: none; }
-        .solution-card li { padding: 0.3rem 0; font-size: 0.98rem; color: rgba(255,255,255,0.94); }
-        .pricing-note { margin-top: 1rem; font-size: 0.98rem; color: rgba(255,255,255,0.88); }
-        .pricing-note strong { color: var(--gold); }
-        .quote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.7rem; }
-        .quote-pill { background: rgba(255,217,62,0.16); color: var(--white); padding: 0.55rem 0.7rem; font-size: 0.92rem; font-weight: 700; text-align: center; }
+        .ltc .section-kicker { color: #0a5d68; }
+        .reframe-card { background: var(--white); padding: 1.45rem 1.5rem; margin-bottom: 1.4rem; box-shadow: 0 8px 24px rgba(0,0,0,0.05); }
+        .reframe-card h3 { color: var(--teal-dark); font-size: 1.35rem; margin-bottom: 0.7rem; }
+        .reframe-card p { color: var(--charcoal); font-size: 1.05rem; }
+        .qualify-line { background: var(--white); padding: 1.15rem 1.35rem; margin-bottom: 1.5rem; border-left: 4px solid var(--logo-teal); color: var(--charcoal); font-size: 1.05rem; }
+        .block-title { color: var(--teal-dark); font-size: 1.4rem; margin: 0.2rem 0 0.9rem; }
+        .check-list { list-style: none; background: var(--white); padding: 0.4rem 1.3rem; margin-bottom: 1.5rem; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+        .check-list li { padding: 0.75rem 0 0.75rem 1.85rem; position: relative; color: var(--charcoal); border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 1.02rem; }
+        .check-list li:last-child { border-bottom: 0; }
+        .check-list li::before { content: '✓'; position: absolute; left: 0; color: var(--teal-dark); font-weight: 800; }
+        .risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .risk-card { background: var(--white); padding: 1.25rem 1.3rem; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+        .risk-card h4 { color: var(--teal-dark); font-size: 1.12rem; margin-bottom: 0.4rem; }
+        .risk-card p { color: var(--charcoal); font-size: 1rem; }
+        .risk-card .big { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--teal-dark); line-height: 1; margin-bottom: 0.4rem; }
+        .action-panel { background: var(--teal-dark); color: var(--white); padding: 1.6rem 1.5rem; }
+        .action-panel h3 { color: var(--gold); font-size: 1.45rem; margin-bottom: 0.85rem; }
+        .action-panel ul { list-style: none; }
+        .action-panel li { padding: 0.45rem 0 0.45rem 1.5rem; position: relative; color: rgba(255,255,255,0.94); }
+        .action-panel li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-weight: 800; }
 
         .retirement { background: var(--pastel-income); border-top: 6px solid var(--logo-gold); }
         .retirement .section-kicker { color: var(--amber-ink); }
-        .retirement .question-list { background: var(--white); }
-        .retirement .solution-list li { color: var(--charcoal); }
+        .retirement .section-problem { border-left-color: var(--logo-gold); }
         .retirement-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
-        .question-list { background: var(--cream); padding: 1.4rem; margin-bottom: 1.25rem; }
+        .question-list { background: var(--white); padding: 1.4rem; margin-bottom: 1.25rem; }
         .question-list h4 { color: var(--teal-dark); font-size: 1.18rem; margin-bottom: 0.75rem; }
         .question-list ul, .solution-list ul { list-style: none; }
-        .question-list li, .solution-list li { padding: 0.42rem 0; padding-left: 1.35rem; position: relative; font-size: 1.02rem; }
-        .question-list li { color: var(--charcoal); }
+        .question-list li, .solution-list li { padding: 0.42rem 0; padding-left: 1.35rem; position: relative; font-size: 1.02rem; color: var(--charcoal); }
         .question-list li::before { content: '?'; position: absolute; left: 0; color: var(--teal-primary); font-weight: 700; }
         .solution-list h4 { color: var(--teal-dark); font-size: 1.18rem; margin-bottom: 0.75rem; }
         .solution-list li::before { content: '→'; position: absolute; left: 0; color: var(--teal-primary); font-weight: 700; }
@@ -186,15 +152,36 @@
         .guarantee-footer .line1 { color: var(--gold); font-size: 1.08rem; font-weight: 700; margin-bottom: 0.25rem; }
         .guarantee-footer .line2 { color: var(--white); font-size: 0.98rem; }
         .retirement-guarantees h3 { color: var(--teal-dark); font-size: 1.45rem; margin-bottom: 1.05rem; line-height: 1.3; }
-        .retirement-guarantees h3 .highlight-30 { font-size: 2.05rem; color: var(--green-accent); font-weight: 700; }
+        .retirement-guarantees h3 .highlight-30 { font-size: 2.05rem; color: #1b5e20; font-weight: 700; }
+
+        .protection { background: var(--pastel-life); color: var(--charcoal); border-top: 6px solid var(--logo-coral); }
+        .protection .section-header h2 { color: var(--teal-dark); }
+        .protection .section-kicker { color: var(--coral-ink); }
+        .protection .section-problem { border-left-color: var(--logo-coral); }
+        .problem-box { background: var(--white); padding: 1.55rem; margin-bottom: 1.25rem; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+        .problem-box h3 { color: var(--teal-dark); font-size: 1.35rem; margin-bottom: 0.75rem; }
+        .problem-box ul { list-style: none; }
+        .problem-box li { padding: 0.4rem 0; padding-left: 1.25rem; position: relative; font-size: 1.02rem; color: var(--charcoal); }
+        .problem-box li::before { content: '•'; position: absolute; left: 0; color: var(--logo-coral); }
+        .solution-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+        .solution-card { background: var(--teal-dark); padding: 1.55rem; border-left: 3px solid var(--logo-gold); }
+        .solution-card h4 { color: var(--gold); font-size: 1.22rem; margin-bottom: 0.75rem; }
+        .solution-card p { color: rgba(255,255,255,0.94); font-size: 1.02rem; margin-bottom: 0.75rem; }
+        .solution-card ul { list-style: none; }
+        .solution-card li { padding: 0.3rem 0; font-size: 0.98rem; color: rgba(255,255,255,0.94); }
+        .pricing-note { margin-top: 1rem; font-size: 0.98rem; color: rgba(255,255,255,0.9); }
+        .pricing-note strong { color: var(--gold); }
+        .quote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.7rem; }
+        .quote-pill { background: rgba(255,217,62,0.16); color: var(--white); padding: 0.55rem 0.7rem; font-size: 0.92rem; font-weight: 700; text-align: center; }
 
         .estate { background: var(--pastel-estate); border-top: 6px solid var(--logo-green); }
         .estate .section-kicker { color: var(--green-ink); }
+        .estate .section-problem { border-left-color: var(--logo-green); }
         .estate-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
         .estate-problem { background: var(--white); padding: 1.6rem; }
         .estate-problem h3 { color: var(--teal-dark); font-size: 1.35rem; margin-bottom: 0.8rem; }
         .estate-problem ul { list-style: none; }
-        .estate-problem li { padding: 0.45rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 1.02rem; color: var(--gray); }
+        .estate-problem li { padding: 0.45rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 1.02rem; color: var(--charcoal); }
         .benefits-section { margin-top: 1.4rem; }
         .benefits-section h4 { color: var(--teal-dark); font-size: 1.15rem; margin-bottom: 0.7rem; }
         .estate-solution { background: var(--teal-dark); padding: 1.6rem; color: var(--white); }
@@ -210,13 +197,13 @@
         .service-card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.1); }
         .service-card.featured { background: var(--teal-dark); }
         .service-card.featured h4, .service-card.featured p { color: var(--white); }
-        .service-card.featured p { color: rgba(255,255,255,0.82); }
+        .service-card.featured p { color: rgba(255,255,255,0.86); }
         .service-icon { width: 54px; height: 54px; margin: 0 auto 1rem; background: var(--teal-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
         .service-card.featured .service-icon { background: var(--gold); }
         .service-icon svg { width: 26px; height: 26px; stroke: var(--white); stroke-width: 2; fill: none; }
         .service-card.featured .service-icon svg { stroke: var(--teal-dark); }
         .service-card h4 { color: var(--teal-dark); font-size: 1.05rem; margin-bottom: 0.5rem; }
-        .service-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.5; }
+        .service-card p { color: var(--charcoal); font-size: 0.92rem; line-height: 1.5; }
 
         .join-team { background: var(--pastel-join); padding: 0; border-top: 6px solid var(--logo-green); }
         .join-team-wrapper { display: grid; grid-template-columns: auto 1fr; min-height: 560px; max-width: 1200px; margin: 0 auto; }
@@ -240,26 +227,26 @@
 
         .legacy { background: var(--pastel-legacy); color: var(--charcoal); border-top: 6px solid var(--logo-gold); }
         .legacy .section-header h2 { color: var(--teal-dark); }
-        .legacy .section-header p { color: var(--gray); }
         .legacy .section-kicker { color: var(--amber-ink); }
+        .legacy .section-problem { border-left-color: var(--logo-gold); }
         .legacy-banner { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 1.5rem; align-items: stretch; }
         .legacy-hero-card { background: var(--teal-dark); padding: 2rem 1.6rem; border: 1px solid rgba(255,217,62,0.35); display: flex; flex-direction: column; justify-content: center; }
         .legacy-hero-card .bonus { font-family: 'Playfair Display', serif; font-size: 4.2rem; color: var(--gold); line-height: 0.95; }
         .legacy-hero-card h3 { color: var(--white); font-size: 1.55rem; margin: 0.7rem 0 0.6rem; }
-        .legacy-hero-card p { color: rgba(255,255,255,0.9); }
+        .legacy-hero-card p { color: rgba(255,255,255,0.92); }
         .legacy-points { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
         .legacy-point { background: var(--white); padding: 1.15rem; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
         .legacy-point h4 { color: var(--amber-ink); font-size: 1.05rem; margin-bottom: 0.35rem; }
-        .legacy-point p { color: var(--gray); font-size: 0.95rem; }
+        .legacy-point p { color: var(--charcoal); font-size: 0.95rem; }
         .legacy-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.2rem; }
         .legacy-path { background: var(--teal-dark); color: var(--white); padding: 1.35rem; }
         .legacy-path h4 { color: var(--gold); margin-bottom: 0.4rem; }
-        .legacy-path p { color: rgba(255,255,255,0.92); font-size: 0.98rem; }
+        .legacy-path p { color: rgba(255,255,255,0.94); font-size: 0.98rem; }
 
         .contact { background: var(--pastel-contact); color: var(--charcoal); border-top: 6px solid var(--logo-teal); }
         .contact-container { display: flex; flex-direction: column; gap: 1.6rem; max-width: 1200px; margin: 0 auto; }
         .contact-info h2 { color: var(--teal-dark); font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 0.8rem; }
-        .contact-info > p { color: var(--gray); font-size: 1.12rem; margin-bottom: 0.4rem; }
+        .contact-info > p { color: var(--charcoal); font-size: 1.12rem; margin-bottom: 0.4rem; }
         .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
         .contact-item { display: flex; align-items: center; gap: 1rem; padding: 1.05rem; background: var(--white); box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
         .contact-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.25s; border-radius: 8px; flex-shrink: 0; }
@@ -273,7 +260,7 @@
         .contact-icon.gold-bg svg { fill: none; stroke: var(--charcoal); }
         .contact-text a { color: var(--teal-dark); text-decoration: none; font-size: 1.02rem; font-weight: 600; }
         .contact-text a:hover { color: var(--coral-ink); }
-        .contact-text span { display: block; font-size: 0.76rem; color: #4a4a4a; margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .contact-text span { display: block; font-size: 0.76rem; color: #333333; margin-bottom: 0.2rem; text-transform: uppercase; letter-spacing: 0.05em; }
 
         footer { background: #eef3f4; padding: 2.1rem 1.5rem; text-align: center; border-top: 1px solid #d5e0e2; }
         .footer-logo { display: flex; flex-direction: column; align-items: center; margin-bottom: 1rem; }
@@ -284,8 +271,8 @@
         .fade-in.visible { opacity: 1; transform: translateY(0); }
 
         @media (max-width: 1100px) {
-            nav ul { gap: 0.8rem; }
-            nav a { font-size: 0.8rem; }
+            nav ul { gap: 0.75rem; }
+            nav a { font-size: 0.78rem; }
             .services-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 980px) {
@@ -297,22 +284,22 @@
             nav a { display: block; padding: 0.75rem 0; font-size: 1rem; border-bottom: 1px solid rgba(0,0,0,0.06); }
             .header-container { min-height: 78px; }
             .logo img { height: 64px; }
-            .stats-row, .ltc-intro-grid, .pay-grid, .cash-grid, .solution-grid, .retirement-grid, .estate-grid, .legacy-banner, .legacy-points, .legacy-split, .contact-grid { grid-template-columns: 1fr; }
+            .stats-row, .risk-grid, .solution-grid, .retirement-grid, .estate-grid, .legacy-banner, .legacy-points, .legacy-split, .contact-grid { grid-template-columns: 1fr; }
             .join-team-wrapper { grid-template-columns: 1fr; }
             .join-team-image img { max-height: 280px; }
-            .adl-grid { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 600px) {
             body { font-size: 16.5px; }
             .section { padding: 3rem 1.15rem; }
             .hero { padding-bottom: 2.4rem; }
             .hero-subtitle { font-size: 1.05rem; }
-            .services-grid, .why-stats, .quote-row, .guarantee-grid { grid-template-columns: 1fr; }
+            .services-grid, .quote-row, .guarantee-grid { grid-template-columns: 1fr; }
             .join-benefits { flex-wrap: wrap; gap: 1rem; }
             .header-cta-group { gap: 0.4rem; }
             .header-icon-btn { width: 40px; height: 40px; }
             .legacy-hero-card .bonus { font-size: 3.2rem; }
             .join-team-content { padding: 1.6rem 1.2rem 2.2rem; }
+            .did-you-know p, .whats-plan p, .section-cta p { font-size: 1.05rem; }
         }
     </style>
 </head>
@@ -328,8 +315,8 @@
             <nav id="site-nav">
                 <ul>
                     <li><a href="#ltc">Long-Term Care</a></li>
+                    <li><a href="#retirement">Guaranteed Income</a></li>
                     <li><a href="#protection">Life Insurance</a></li>
-                    <li><a href="#retirement">Lifetime Income</a></li>
                     <li><a href="#estate">Estate Planning</a></li>
                     <li><a href="#services">Our Services</a></li>
                     <li><a href="#legacy">Income &amp; Legacy</a></li>
@@ -353,12 +340,12 @@
     <section class="hero" id="top">
         <div class="hero-container">
             <div class="hero-content">
-                <div class="hero-kicker">Season’s greetings from AmpliFi Wealth Services</div>
-                <h1>Protect your retirement savings, your independence, and your family from the <em>high cost of long-term care</em></h1>
-                <p class="hero-subtitle">Without relying on Medicare or depleting your legacy. A Cash Benefit Long-Term Care Plan can put tax-free monthly cash in your hands when care is needed most.</p>
+                <div class="hero-kicker">A conversation for your family, not a brochure</div>
+                <h1>Protect your savings, your independence, and the people you love from the <em>high cost of long-term care</em></h1>
+                <p class="hero-subtitle">Long-term care is not a nursing-home signup. It is financial planning — so care can happen on your terms, without draining the wealth you spent a lifetime building.</p>
                 <div class="hero-actions">
                     <a class="btn btn-gold" href="#contact">Talk with a licensed professional</a>
-                    <a class="btn btn-outline" href="#ltc">See how long-term care works</a>
+                    <a class="btn btn-outline" href="#ltc">See the long-term care conversation</a>
                 </div>
                 <div class="stats-row">
                     <div class="stat-group">
@@ -369,15 +356,15 @@
                     <div class="stat-group">
                         <div class="stat-label-top">Today’s cost</div>
                         <div class="stat-number">$6k–$12k+</div>
-                        <div class="stat-label">per month for common care events, and roughly double over 20 years</div>
+                        <div class="stat-label">per month today, and roughly double 20 years from now</div>
                     </div>
                     <div class="stat-group">
-                        <div class="stat-label-top">Benefit trigger</div>
-                        <div class="stat-text">Help with 2 of 6 daily activities, or severe cognitive impairment, expected to last at least 90 days</div>
+                        <div class="stat-label-top">When it starts</div>
+                        <div class="stat-text">Help with 2 of 6 everyday activities, or memory loss, Alzheimer’s, and dementia</div>
                     </div>
                     <div class="stat-group">
-                        <div class="stat-label-top">Cash benefit</div>
-                        <div class="stat-text">Tax-free monthly cash paid directly to you — no bills, no receipts, no spending restrictions</div>
+                        <div class="stat-label-top">Cash in your hands</div>
+                        <div class="stat-text">A fixed monthly cash benefit you can spend the way your family chooses</div>
                     </div>
                 </div>
             </div>
@@ -386,95 +373,135 @@
 
     <section class="section ltc" id="ltc">
         <div class="section-container">
+            <div class="did-you-know fade-in">
+                <p><strong>Did you know?</strong> 70% of people turning 65 will need some form of long-term care — and most families still assume Medicare or health insurance will pick up the bill.</p>
+            </div>
             <div class="section-header fade-in">
-                <div class="section-kicker">Section 1 · Long-Term Care Planning</div>
-                <h2>What qualifies as long-term care — and who actually pays?</h2>
-                <p>Long-term care is help with everyday living, not a short hospital stay. Planning ahead protects savings, independence, and the next generation.</p>
+                <div class="section-kicker">Section 1</div>
+                <h2>Long-Term Care / Disability Insurance</h2>
+            </div>
+            <div class="section-problem fade-in">
+                <p>Most people hear “long-term care” and picture signing up for a nursing home. That is the wrong picture. Long-term care insurance is not a nursing home plan. It is financial planning — a way to protect your family’s wealth and cover the high cost of care on your own terms, at home or wherever you choose.</p>
+            </div>
+            <div class="whats-plan fade-in">
+                <div class="plan-label">What’s your plan?</div>
+                <p>Have you secured your LTC Insurance before a health change makes you uninsurable?</p>
             </div>
 
-            <div class="ltc-intro-grid">
-                <div class="card fade-in">
-                    <h3>What qualifies as Long-Term Care</h3>
-                    <p>Benefits are generally available when a U.S.-licensed healthcare practitioner certifies that care is expected to last at least 90 days, and you need help with 2 of these 6 daily activities:</p>
-                    <div class="adl-grid">
-                        <div class="adl-chip">Bathing</div>
-                        <div class="adl-chip">Dressing</div>
-                        <div class="adl-chip">Eating</div>
-                        <div class="adl-chip">Mobility</div>
-                        <div class="adl-chip">Toileting</div>
-                        <div class="adl-chip">Continence</div>
-                    </div>
-                    <p>Severe cognitive impairment, such as Alzheimer’s or dementia, can also qualify even when physical help is not yet needed for two activities.</p>
+            <div class="reframe-card fade-in">
+                <h3>This is about keeping choices in your family</h3>
+                <p>If care is needed, the real question is not “Which facility?” It is “Who pays, and what happens to the savings, the house, and the kids if there is no plan?” Disability coverage from work is not the same thing either. A paycheck replacement while you are employed does not pay for years of care after retirement.</p>
+            </div>
+            <p class="qualify-line fade-in">LTC insurance simply kicks in when you can’t perform 2 of the 6 everyday activities of daily living — bathing, dressing, eating, mobility, toileting, or continence — and memory loss, Alzheimer’s, and dementia are covered too.</p>
+
+            <h3 class="block-title fade-in">Myth vs. Reality</h3>
+            <ul class="check-list fade-in">
+                <li>Health insurance doesn’t cover custodial care.</li>
+                <li>Employer disability only replaces part of a paycheck, ends at retirement, and doesn’t cover a non-working spouse.</li>
+                <li>Medicare only covers short-term skilled nursing after a 3-day hospital stay, up to 100 days.</li>
+                <li>Medicaid requires spending down assets to about $2,000.</li>
+            </ul>
+
+            <h3 class="block-title fade-in">Risks of having no LTC plan</h3>
+            <div class="risk-grid">
+                <div class="risk-card fade-in">
+                    <div class="big">70%</div>
+                    <h4>The odds are not in your favor</h4>
+                    <p>70% of people turning 65 will need some form of long-term care. Feeling fine today is not a plan for tomorrow.</p>
                 </div>
-                <div class="card fade-in">
-                    <h3>Why it matters now</h3>
-                    <div class="why-stats">
-                        <div class="why-stat">
-                            <div class="big">70%</div>
-                            <div>of people turning 65 will need some form of long-term care</div>
+                <div class="risk-card fade-in">
+                    <div class="big">$6k–$12k+</div>
+                    <h4>LTC is not cheap</h4>
+                    <p>Call a local nursing home or assisted living facility and ask. Costs run $6,000–$12,000+ a month today, and roughly double 20 years from now.</p>
+                </div>
+                <div class="risk-card fade-in">
+                    <h4>“I have plenty of money”</h4>
+                    <p>Paying out of a 401(k), IRA, or fixed assets destroys family wealth and triggers heavy taxes. Medical bills are the #1 reason for bankruptcies.</p>
+                </div>
+                <div class="risk-card fade-in">
+                    <h4>“It won’t happen to me”</h4>
+                    <p>A stroke, a bad fall, arthritis, heart failure, or dementia can change everything overnight.</p>
+                </div>
+            </div>
+
+            <div class="action-panel fade-in">
+                <h3>What can you do?</h3>
+                <ul>
+                    <li>While you’re healthy, secure LTC insurance tailored to your affordability.</li>
+                    <li>Most plans are very flexible.</li>
+                    <li>They pay you a <strong>fixed monthly cash benefit</strong> if you need long-term care.</li>
+                    <li><strong>Pay without restrictions</strong> — spend the money however you choose.</li>
+                    <li><strong>No paperwork or receipts required.</strong></li>
+                    <li><strong>Foreign care is approved</strong>, offering significant cost savings if you receive care abroad.</li>
+                    <li><strong>Money is paid tax-free</strong> (up to IRS limits), plus guaranteed value if unused.</li>
+                </ul>
+            </div>
+
+            <div class="section-cta fade-in">
+                <p>Talk to a licensed financial professional to find out if you qualify and explore the most affordable plan. Call <a href="tel:+16032043136">603-204-3136</a> or email <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>.</p>
+                <div class="section-cta-links">
+                    <a href="tel:+16032043136">603-204-3136</a>
+                    <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section retirement" id="retirement">
+        <div class="section-container">
+            <div class="did-you-know fade-in">
+                <p><strong>Did you know?</strong> Retirement can last 30+ years — longer than the career that funded it. A market drop, taxes, or simply living a long life can shrink the paycheck you thought you had.</p>
+            </div>
+            <div class="section-header fade-in">
+                <div class="section-kicker">Section 2</div>
+                <h2>Guaranteed Income Plan</h2>
+            </div>
+            <div class="section-problem fade-in">
+                <p>A 401(k) or IRA is tax-deferred, not tax-free. Withdrawals are taxed as ordinary income. Follow the 4–5% rule and the account can still run out. And if the market falls right when you need the money, the loss lands on your kitchen table, not on a spreadsheet.</p>
+            </div>
+            <div class="whats-plan fade-in">
+                <div class="plan-label">What’s your plan?</div>
+                <p>If a crash hits, or you and your spouse live longer than your savings, how will the bills still get paid?</p>
+            </div>
+            <div class="retirement-grid">
+                <div class="retirement-content fade-in">
+                    <div class="question-list">
+                        <h4>Questions worth asking now</h4>
+                        <ul>
+                            <li>Is your 401(k) or IRA protected from a market crash?</li>
+                            <li>Can those accounts run out even if you follow the 4–5% withdrawal rule?</li>
+                            <li>How will you bridge retirement income gaps and fund required minimum distributions?</li>
+                            <li>If the primary IRA holder passes away, is the surviving spouse protected from a sudden tax hit?</li>
+                        </ul>
+                    </div>
+                    <div class="solution-list">
+                        <h4>A clearer path</h4>
+                        <ul>
+                            <li>Diversify taxes before retirement arrives</li>
+                            <li>Set up a private pension-style income stream with your spouse, protected from market downturns</li>
+                            <li>Create income you cannot outlive, including joint lifetime income</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="retirement-guarantees fade-in">
+                    <h3>Let Your 401K/IRA/Savings Work <span class="highlight-30">30%</span> Harder for You</h3>
+                    <div class="guarantee-grid">
+                        <div class="guarantee-card"><div class="number">30%</div><div class="label">Guaranteed Day-One Bonus added to your income value</div></div>
+                        <div class="guarantee-card"><div class="number">10%</div><div class="label">Guaranteed Compound Growth for 12 Years</div></div>
+                        <div class="guarantee-card"><div class="number">100%</div><div class="label">Guaranteed Lifetime Income After — joint income with your spouse that you cannot outlive</div></div>
+                        <div class="guarantee-card"><div class="number">Protected</div><div class="label">Market Loss Protection — protected from market downturns</div></div>
+                        <div class="guarantee-footer">
+                            <div class="line1">Joint lifetime income with spouse</div>
+                            <div class="line2">Retirement income that you cannot outlive</div>
                         </div>
-                        <div class="why-stat">
-                            <div class="big">2×</div>
-                            <div>today’s monthly care costs can roughly double over 20 years</div>
-                        </div>
-                    </div>
-                    <div class="condition-list">
-                        <span>Stroke</span>
-                        <span>Falls / hip fractures</span>
-                        <span>Dementia / Alzheimer’s</span>
-                        <span>Severe arthritis</span>
-                        <span>Heart failure</span>
-                    </div>
-                    <p style="margin-top: 0.9rem;">Those events can cost $6,000–$12,000+ per month today. Without a plan, families drain emergency funds, take taxable IRA/401(k) withdrawals, rush asset sales, and place heavy financial and emotional strain on children.</p>
-                </div>
-            </div>
-
-            <div class="who-pays fade-in">
-                <h3>Myth vs. Reality: What Medicare and other coverage do not cover</h3>
-                <div class="pay-grid">
-                    <div class="pay-card">
-                        <div class="myth">Health Insurance</div>
-                        <h4>Does not cover long-term or custodial care</h4>
-                        <p>Medical plans pay for doctors, hospitals, and treatment. They are not designed to pay for ongoing help with bathing, dressing, eating, or supervision at home or in a care facility.</p>
-                    </div>
-                    <div class="pay-card">
-                        <div class="myth">Employer Disability (STD/LTD)</div>
-                        <h4>Partial income replacement only</h4>
-                        <p>Disability coverage replaces only part of earned income, pays nothing for a non-working spouse, and ends at retirement — exactly when long-term care risk often rises.</p>
-                    </div>
-                    <div class="pay-card">
-                        <div class="myth">Medicare</div>
-                        <h4>Skilled nursing only, and only for a limited window</h4>
-                        <p>Medicare covers skilled nursing only after a 3-day hospital stay, capped at 100 days: 20 days of full coverage, then days 21–100 require a daily copay. Long-term custodial care is not covered.</p>
-                    </div>
-                    <div class="pay-card">
-                        <div class="myth">Medicaid</div>
-                        <h4>A strict safety net, not asset preservation</h4>
-                        <p>Medicaid is a needs-based program with a tight asset limit of about $2,000. It is not a strategy for protecting a home, savings, or a family legacy.</p>
                     </div>
                 </div>
             </div>
-
-            <div class="cash-plan fade-in">
-                <h3>Cash Benefit Indemnity LTC Plan Highlights</h3>
-                <p>A cash-benefit design is built for flexibility: the monthly benefit is paid to you, so care decisions stay with your family.</p>
-                <div class="cash-grid">
-                    <div class="cash-card">
-                        <h4>Tax-Free Monthly Cash Benefits</h4>
-                        <p>Paid directly to you, up to IRS/HIPAA limits. No bills, no receipts, and no spending restrictions — use the cash for home care, family caregivers, home modifications, or any care choice.</p>
-                    </div>
-                    <div class="cash-card">
-                        <h4>100% International / Foreign Care Eligibility</h4>
-                        <p>Care received outside the United States can qualify at no additional cost, so benefits can travel with you.</p>
-                    </div>
-                    <div class="cash-card">
-                        <h4>Compound Inflation Protection</h4>
-                        <p>Your monthly benefit and total benefit pool can grow over time, helping coverage keep pace with rising care costs.</p>
-                    </div>
-                    <div class="cash-card">
-                        <h4>Guaranteed Value Even If Unused</h4>
-                        <p>A guaranteed death benefit if long-term care is never used, a guaranteed minimum death benefit even if 100% of LTC benefits are used, plus cash surrender value.</p>
-                    </div>
+            <div class="section-cta fade-in">
+                <p>Talk to a licensed financial professional to see whether a guaranteed income plan fits your retirement and your family. Call <a href="tel:+16032043136">603-204-3136</a> or email <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>.</p>
+                <div class="section-cta-links">
+                    <a href="tel:+16032043136">603-204-3136</a>
+                    <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>
                 </div>
             </div>
         </div>
@@ -482,16 +509,23 @@
 
     <section class="section protection" id="protection">
         <div class="section-container">
-            <div class="section-header fade-in">
-                <div class="section-kicker">Section 2 · Family Protection</div>
-                <h2>Life Insurance with Living Benefits</h2>
-                <p>Life insurance for which you don’t have to die — with chronic, critical, and terminal illness benefits while you are living.</p>
+            <div class="did-you-know fade-in">
+                <p><strong>Did you know?</strong> Job-based life insurance often ends the day you leave the job — and converting it later can be expensive in your 40s, 50s, and 60s.</p>
             </div>
-            <div class="problem-statement fade-in">
-                <p><strong>Reality check:</strong> If your job-based life insurance ends when you quit, retire, or get laid off — will you still be protected?</p>
+            <div class="section-header fade-in">
+                <div class="section-kicker">Section 3</div>
+                <h2>Life Insurance</h2>
+                <p>Life insurance for which you don’t have to die — with living benefits if chronic, critical, or terminal illness shows up while you are still here.</p>
+            </div>
+            <div class="section-problem fade-in">
+                <p>If your coverage lives at work, your family’s protection can disappear when you quit, retire, or get laid off. Employer life insurance is standardized and inflexible, and it often ends right when you may need it most.</p>
+            </div>
+            <div class="whats-plan fade-in">
+                <div class="plan-label">What’s your plan?</div>
+                <p>If your paycheck stops, or a serious illness hits while you are still living, who protects your family?</p>
             </div>
             <div class="problem-box fade-in">
-                <h3>The Problem with Job-Based Insurance</h3>
+                <h3>The problem with job-based insurance</h3>
                 <ul>
                     <li>Coverage ends when you quit, retire, or get laid off</li>
                     <li>Job-based life insurance can be very expensive to convert to a personal policy, especially in your 40s, 50s, and 60s</li>
@@ -500,7 +534,7 @@
                 </ul>
             </div>
             <div class="problem-box fade-in">
-                <h3>Personal Life Insurance with Illness Benefits</h3>
+                <h3>Personal life insurance with illness benefits</h3>
                 <ul>
                     <li>Living benefits for chronic, critical, or terminal illness</li>
                     <li>Protect your kids and yourself from illness-related bankruptcy or a rushed fundraiser in older age</li>
@@ -530,52 +564,11 @@
                     </ul>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="section retirement" id="retirement">
-        <div class="section-container">
-            <div class="punchline-gold fade-in">
-                <p><strong>Did you know?</strong> Retirement could last 30+ years — longer than your working career.</p>
-            </div>
-            <div class="section-header fade-in">
-                <div class="section-kicker">Section 3 · Retirement Planning</div>
-                <h2>Guaranteed Lifetime Income</h2>
-                <p>Build a private pension-style income stream with your spouse, protected from market downturns, so retirement income can last as long as you do.</p>
-            </div>
-            <div class="retirement-grid">
-                <div class="retirement-content fade-in">
-                    <div class="question-list">
-                        <h4>Questions You Should Be Asking</h4>
-                        <ul>
-                            <li>A 401(k) is tax-deferred, not tax-free. Withdrawals are taxed as ordinary income.</li>
-                            <li>Is your 401(k) or IRA protected from a market crash?</li>
-                            <li>Can your 401(k)/IRA run out of money even after following the 4–5% withdrawal rule?</li>
-                            <li>How will you bridge retirement income gaps and fund required minimum distributions (RMDs)?</li>
-                        </ul>
-                    </div>
-                    <div class="solution-list">
-                        <h4>Our Solutions</h4>
-                        <ul>
-                            <li>Execute tax diversification before retirement hits</li>
-                            <li>Set up a private pension plan with your spouse, protected from market downturns</li>
-                            <li>Safeguard a surviving spouse from the IRS when the primary IRA holder passes away</li>
-                            <li>Create income you cannot outlive, including joint lifetime income</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="retirement-guarantees fade-in">
-                    <h3>Let Your 401K/IRA/Savings Work <span class="highlight-30">30%</span> Harder for You</h3>
-                    <div class="guarantee-grid">
-                        <div class="guarantee-card"><div class="number">30%</div><div class="label">Guaranteed Day-One Bonus added to your income value</div></div>
-                        <div class="guarantee-card"><div class="number">10%</div><div class="label">Guaranteed Compound Growth for 12 Years</div></div>
-                        <div class="guarantee-card"><div class="number">100%</div><div class="label">Guaranteed Lifetime Income After — joint income with your spouse that you cannot outlive</div></div>
-                        <div class="guarantee-card"><div class="number">Protected</div><div class="label">Market Loss Protection — protected from market downturns</div></div>
-                        <div class="guarantee-footer">
-                            <div class="line1">Joint lifetime income with spouse</div>
-                            <div class="line2">Retirement income that you cannot outlive</div>
-                        </div>
-                    </div>
+            <div class="section-cta fade-in">
+                <p>Talk to a licensed financial professional to find out if you qualify and find the most affordable plan for your family. Call <a href="tel:+16032043136">603-204-3136</a> or email <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>.</p>
+                <div class="section-cta-links">
+                    <a href="tel:+16032043136">603-204-3136</a>
+                    <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>
                 </div>
             </div>
         </div>
@@ -583,12 +576,19 @@
 
     <section class="section estate" id="estate">
         <div class="section-container">
+            <div class="did-you-know fade-in">
+                <p><strong>Did you know?</strong> Without a Will, the state decides who gets your assets and who raises your children — even if you are married and own property together.</p>
+            </div>
             <div class="section-header fade-in">
                 <div class="section-kicker">Wills, Trusts &amp; Estate Planning</div>
                 <h2>Keep decisions in your family, not with the state</h2>
             </div>
-            <div class="problem-statement-dark fade-in">
-                <p><strong>Married Couples:</strong> Even with joint property, you still need a Will and Trust. Without a Will, the state decides who gets your assets and who raises your children.</p>
+            <div class="section-problem fade-in">
+                <p>Joint property does not replace a Will and Trust. If something happens, someone still has to decide what happens to the surviving spouse’s estate, who becomes guardian of the kids, and what happens to non-joint assets, jewelry, and vehicles.</p>
+            </div>
+            <div class="whats-plan fade-in">
+                <div class="plan-label">What’s your plan?</div>
+                <p>If something happened tomorrow, are you okay with the state making those decisions for your family?</p>
             </div>
             <div class="estate-grid">
                 <div class="estate-problem fade-in">
@@ -599,7 +599,7 @@
                         <li>What about non-joint assets, jewelry, and vehicles?</li>
                     </ul>
                     <div class="benefits-section">
-                        <h4>Benefits of Proper Planning</h4>
+                        <h4>Benefits of proper planning</h4>
                         <ul>
                             <li>Trusts avoid probate, protect privacy, and control distribution timing</li>
                             <li>Estate tax strategies keep more with your family</li>
@@ -621,6 +621,13 @@
                     <div class="checklist-item"><div class="check-icon"><svg viewBox="0 0 12 12"><path d="M2 6l3 3 5-6" fill="none"/></svg></div>Advance Directive</div>
                 </div>
             </div>
+            <div class="section-cta fade-in">
+                <p>Talk to a licensed financial professional to put a Will, Trust, and healthcare plan in place for your family. Call <a href="tel:+16032043136">603-204-3136</a> or email <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>.</p>
+                <div class="section-cta-links">
+                    <a href="tel:+16032043136">603-204-3136</a>
+                    <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -629,23 +636,23 @@
             <div class="section-header fade-in">
                 <div class="section-kicker">How we help</div>
                 <h2>Our Services</h2>
-                <p>A coordinated plan for care, protection, income, and the legacy you want to leave.</p>
+                <p>A coordinated plan for care, income, protection, and the legacy you want to leave.</p>
             </div>
             <div class="services-grid">
                 <div class="service-card featured fade-in">
                     <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/></svg></div>
-                    <h4>Long-Term Care Planning</h4>
+                    <h4>Long-Term Care / Disability Planning</h4>
                     <p>Cash-benefit protection for home care, facility care, and family caregivers</p>
-                </div>
-                <div class="service-card featured fade-in">
-                    <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                    <h4>35-Year Life Insurance with Living Benefits</h4>
-                    <p>Longest-term protection plus chronic, critical, and terminal illness benefits</p>
                 </div>
                 <div class="service-card featured fade-in">
                     <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
                     <h4>Guaranteed Lifetime Income</h4>
                     <p>Joint income you and your spouse cannot outlive</p>
+                </div>
+                <div class="service-card featured fade-in">
+                    <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                    <h4>35-Year Life Insurance with Living Benefits</h4>
+                    <p>Longest-term protection plus chronic, critical, and terminal illness benefits</p>
                 </div>
                 <div class="service-card featured fade-in">
                     <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
@@ -699,10 +706,19 @@
 
     <section class="section legacy" id="legacy">
         <div class="section-container">
+            <div class="did-you-know fade-in">
+                <p><strong>Did you know?</strong> A 50% day-one bonus can start your income and legacy value from a much larger base — before a single year of growth is credited.</p>
+            </div>
             <div class="section-header fade-in">
                 <div class="section-kicker">Featured plan</div>
                 <h2>Enhanced Income &amp; Legacy Plan</h2>
-                <p>Leave more, risk less. Build a larger guaranteed lifetime income stream, or pass on an enhanced legacy to your beneficiaries.</p>
+            </div>
+            <div class="section-problem fade-in">
+                <p>Many families want two things at once: a stronger retirement paycheck and more left for the next generation. Market risk, fees, and a thin starting value can shrink both.</p>
+            </div>
+            <div class="whats-plan fade-in">
+                <div class="plan-label">What’s your plan?</div>
+                <p>Do you want a larger guaranteed income stream, a bigger legacy for your beneficiaries, or both — without putting principal at market risk?</p>
             </div>
             <div class="legacy-banner fade-in">
                 <div class="legacy-hero-card">
@@ -737,6 +753,13 @@
                 <div class="legacy-path">
                     <h4>Enhanced Legacy</h4>
                     <p>If income is not the priority, the same plan can be positioned to pass more to your beneficiaries.</p>
+                </div>
+            </div>
+            <div class="section-cta fade-in">
+                <p>Talk to a licensed financial professional to see whether the Enhanced Income &amp; Legacy Plan fits your family. Call <a href="tel:+16032043136">603-204-3136</a> or email <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>.</p>
+                <div class="section-cta-links">
+                    <a href="tel:+16032043136">603-204-3136</a>
+                    <a href="mailto:amplifi.wealth@gmail.com">amplifi.wealth@gmail.com</a>
                 </div>
             </div>
         </div>
