@@ -77,34 +77,34 @@
         .hero-q4 { color: #ffad8f; }
         .hero-q5 { color: #8ed8ff; }
         .hero-ticker { max-width: 1320px; margin: 0 auto 0.85rem; }
-        .hero-ticker-clone { display: none; }
-        .hero-ticker.is-animated .hero-ticker-window {
-            height: var(--hero-ticker-h, 5.6rem);
+        .hero-ticker-window {
+            height: var(--hero-ticker-h, 8.1rem);
             overflow: hidden;
             position: relative;
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
         }
-        .hero-ticker.is-animated .hero-ticker-track {
+        .hero-ticker-track {
             will-change: transform;
-            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: hero-ticker-scroll 24s linear infinite;
         }
-        .hero-ticker.is-animated .hero-question {
-            min-height: var(--hero-ticker-h, 5.6rem);
+        .hero-ticker:hover .hero-ticker-track,
+        .hero-ticker:focus-within .hero-ticker-track { animation-play-state: paused; }
+        .hero-ticker .hero-question {
             margin: 0;
-            padding: 0.55rem 0.4rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
+            padding: 0.52rem 0.4rem;
         }
-        .hero-ticker.is-animated .hero-ticker-clone { display: flex; }
+        .hero-ticker-set[aria-hidden="true"] { display: block; }
+        @keyframes hero-ticker-scroll {
+            from { transform: translateY(0); }
+            to { transform: translateY(-50%); }
+        }
         .hero-hook { color: #ffffff; font-size: 1.05rem; font-weight: 800; margin: 0.15rem 0 0; }
         @media (prefers-reduced-motion: reduce) {
-            .hero-ticker.is-animated .hero-ticker-window { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-            .hero-ticker.is-animated .hero-ticker-track { transform: none !important; transition: none; }
-            .hero-ticker.is-animated .hero-question { min-height: 0; display: block; padding: 0; margin: 0 auto 0.42rem; }
-            .hero-ticker.is-animated .hero-ticker-clone { display: none; }
+            .hero-ticker-window { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+            .hero-ticker-track { animation: none; transform: none; }
+            .hero-ticker .hero-question { padding: 0; margin: 0 auto 0.42rem; }
+            .hero-ticker-set[aria-hidden="true"] { display: none; }
         }
 
         .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
@@ -336,7 +336,11 @@
             .section { padding: 3rem 1.15rem; }
             .hero { padding-bottom: 2rem; }
             .hero-question { font-size: 1.18rem; }
-            .hero-ticker.is-animated .hero-question { padding: 0.45rem 0.15rem; }
+            .hero-ticker-window { height: var(--hero-ticker-h, 16.4rem); }
+            .hero-ticker .hero-question { padding: 0.46rem 0.15rem; }
+            @media (prefers-reduced-motion: reduce) {
+                .hero-ticker-window { height: auto; }
+            }
             .hero-hook { font-size: 1.05rem; }
             .services-grid, .guarantee-grid { grid-template-columns: 1fr; }
             .gap-banner { padding: 1.5rem 1rem 1.25rem; }
@@ -396,12 +400,20 @@
                 <div class="hero-ticker" id="hero-ticker">
                     <div class="hero-ticker-window">
                         <div class="hero-ticker-track">
-                            <h1 class="hero-question hero-q1">Do you think you're too young or too old for Long-Term Care Insurance?</h1>
-                            <p class="hero-question hero-q2">Contributing to a 401(k) or benefit plan and hoping Wall Street takes care of everything, including a pension for your spouse?</p>
-                            <p class="hero-question hero-q3">Assuming your financial advisor will protect your assets from a 20-30% AI-debt market crash like 2008?</p>
-                            <p class="hero-question hero-q4">Relying on life insurance through your job?</p>
-                            <p class="hero-question hero-q5">Is your tax strategy leaving more to the IRS than to your heirs?</p>
-                            <p class="hero-question hero-q1 hero-ticker-clone" aria-hidden="true">Do you think you're too young or too old for Long-Term Care Insurance?</p>
+                            <div class="hero-ticker-set">
+                                <h1 class="hero-question hero-q1">Do you think you're too young or too old for Long-Term Care Insurance?</h1>
+                                <p class="hero-question hero-q2">Contributing to a 401(k) or benefit plan and hoping Wall Street takes care of everything, including a pension for your spouse?</p>
+                                <p class="hero-question hero-q3">Assuming your financial advisor will protect your assets from a 20-30% AI-debt market crash like 2008?</p>
+                                <p class="hero-question hero-q4">Relying on life insurance through your job?</p>
+                                <p class="hero-question hero-q5">Is your tax strategy leaving more to the IRS than to your heirs?</p>
+                            </div>
+                            <div class="hero-ticker-set" aria-hidden="true">
+                                <p class="hero-question hero-q1">Do you think you're too young or too old for Long-Term Care Insurance?</p>
+                                <p class="hero-question hero-q2">Contributing to a 401(k) or benefit plan and hoping Wall Street takes care of everything, including a pension for your spouse?</p>
+                                <p class="hero-question hero-q3">Assuming your financial advisor will protect your assets from a 20-30% AI-debt market crash like 2008?</p>
+                                <p class="hero-question hero-q4">Relying on life insurance through your job?</p>
+                                <p class="hero-question hero-q5">Is your tax strategy leaving more to the IRS than to your heirs?</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -992,123 +1004,30 @@
             });
         });
 
-        (function initHeroTicker() {
+        (function sizeHeroTicker() {
             const ticker = document.getElementById('hero-ticker');
             if (!ticker) return;
-            const track = ticker.querySelector('.hero-ticker-track');
-            const originals = Array.from(track.querySelectorAll('.hero-question:not(.hero-ticker-clone)'));
+            const source = ticker.querySelector('.hero-ticker-set');
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            const dwellMs = 3000;
-            const slideMs = 700;
-            let index = 0;
-            let slotHeight = 0;
-            let timer = null;
-            let paused = false;
-            let sliding = false;
-
-            function clearTimer() {
-                if (timer) {
-                    window.clearTimeout(timer);
-                    timer = null;
-                }
-            }
-
-            function setOffset(nextIndex, animate) {
-                track.style.transition = animate ? '' : 'none';
-                track.style.transform = 'translateY(-' + (nextIndex * slotHeight) + 'px)';
-                if (!animate) {
-                    track.offsetHeight;
-                    track.style.transition = '';
-                }
-            }
 
             function measure() {
-                ticker.classList.remove('is-animated');
-                track.style.transform = 'none';
-                originals.forEach(function (item) {
-                    item.style.minHeight = '';
-                    item.style.padding = '';
-                });
-                let tallest = 0;
-                originals.forEach(function (item) {
-                    tallest = Math.max(tallest, item.getBoundingClientRect().height);
-                });
-                const pad = window.matchMedia('(max-width: 600px)').matches ? 18 : 22;
-                slotHeight = Math.ceil(tallest + pad);
-                ticker.style.setProperty('--hero-ticker-h', slotHeight + 'px');
-                if (!reduceMotion.matches) {
-                    ticker.classList.add('is-animated');
-                    setOffset(index > originals.length ? 0 : index, false);
-                }
-            }
-
-            function schedule() {
-                clearTimer();
-                if (reduceMotion.matches || paused || document.hidden) return;
-                timer = window.setTimeout(advance, dwellMs);
-            }
-
-            function advance() {
-                if (reduceMotion.matches || paused || document.hidden || sliding) {
-                    schedule();
+                if (!source || reduceMotion.matches) {
+                    ticker.style.removeProperty('--hero-ticker-h');
                     return;
                 }
-                sliding = true;
-                index += 1;
-                setOffset(index, true);
-                window.setTimeout(function () {
-                    if (index >= originals.length) {
-                        index = 0;
-                        setOffset(0, false);
-                    }
-                    sliding = false;
-                    schedule();
-                }, slideMs + 30);
+                const items = Array.from(source.querySelectorAll('.hero-question'));
+                if (items.length < 3) return;
+                const visible = items[0].getBoundingClientRect().height
+                    + items[1].getBoundingClientRect().height
+                    + items[2].getBoundingClientRect().height * 0.75;
+                ticker.style.setProperty('--hero-ticker-h', Math.ceil(visible) + 'px');
             }
 
-            function start() {
-                measure();
-                index = 0;
-                if (!reduceMotion.matches) setOffset(0, false);
-                schedule();
-            }
-
-            ticker.addEventListener('mouseenter', function () {
-                paused = true;
-                clearTimer();
-            });
-            ticker.addEventListener('mouseleave', function () {
-                paused = false;
-                schedule();
-            });
-            ticker.addEventListener('focusin', function () {
-                paused = true;
-                clearTimer();
-            });
-            ticker.addEventListener('focusout', function () {
-                paused = false;
-                schedule();
-            });
-            document.addEventListener('visibilitychange', function () {
-                if (document.hidden) clearTimer();
-                else schedule();
-            });
-            window.addEventListener('resize', function () {
-                const current = index >= originals.length ? 0 : index;
-                index = current;
-                measure();
-                if (!reduceMotion.matches) setOffset(index, false);
-            });
-            if (reduceMotion.addEventListener) {
-                reduceMotion.addEventListener('change', start);
-            } else if (reduceMotion.addListener) {
-                reduceMotion.addListener(start);
-            }
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(start);
-            } else {
-                start();
-            }
+            window.addEventListener('resize', measure);
+            if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', measure);
+            else if (reduceMotion.addListener) reduceMotion.addListener(measure);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+            else measure();
         })();
     </script>
 </body>
