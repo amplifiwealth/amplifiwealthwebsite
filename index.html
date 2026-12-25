@@ -70,20 +70,42 @@
         .hero { background: linear-gradient(135deg, #003f44 0%, #00484c 100%); padding: calc(var(--header-h) + 1.35rem) 1.5rem 1.7rem; }
         .hero-container { max-width: 1360px; margin: 0 auto; }
         .hero-content { text-align: center; max-width: 1320px; margin: 0 auto; }
-        .hero-question { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(1.18rem, 1.52vw, 1.4rem); line-height: 1.24; margin: 0 auto 0.42rem; max-width: 1320px; }
+        .hero-question { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(1.18rem, 1.52vw, 1.4rem); line-height: 1.28; margin: 0 auto 0.42rem; max-width: 1320px; }
         .hero-q1 { color: #8ef0d0; }
         .hero-q2 { color: #fec54e; }
         .hero-q3 { color: #d0c2ff; }
         .hero-q4 { color: #ffad8f; }
-        .hero-q5 { color: #8ed8ff; margin-bottom: 0.8rem; }
-        .hero-hook { color: #ffffff; font-size: 1.05rem; font-weight: 800; margin-bottom: 1rem; }
-        .hero-actions { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; margin-bottom: 0.4rem; }
-        .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 0.9rem 1.55rem; transition: transform 0.2s, background 0.2s, color 0.2s; }
-        .btn:hover { transform: translateY(-1px); }
-        .btn-gold { background: var(--gold); color: var(--charcoal); }
-        .btn-gold:hover { background: var(--gold-dark); color: var(--white); }
-        .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.7); }
-        .btn-outline:hover { background: var(--white); color: var(--teal-dark); }
+        .hero-q5 { color: #8ed8ff; }
+        .hero-ticker { max-width: 1320px; margin: 0 auto 0.85rem; }
+        .hero-ticker-clone { display: none; }
+        .hero-ticker.is-animated .hero-ticker-window {
+            height: var(--hero-ticker-h, 5.6rem);
+            overflow: hidden;
+            position: relative;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+        }
+        .hero-ticker.is-animated .hero-ticker-track {
+            will-change: transform;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hero-ticker.is-animated .hero-question {
+            min-height: var(--hero-ticker-h, 5.6rem);
+            margin: 0;
+            padding: 0.55rem 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero-ticker.is-animated .hero-ticker-clone { display: flex; }
+        .hero-hook { color: #ffffff; font-size: 1.05rem; font-weight: 800; margin: 0.15rem 0 0; }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-ticker.is-animated .hero-ticker-window { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+            .hero-ticker.is-animated .hero-ticker-track { transform: none !important; transition: none; }
+            .hero-ticker.is-animated .hero-question { min-height: 0; display: block; padding: 0; margin: 0 auto 0.42rem; }
+            .hero-ticker.is-animated .hero-ticker-clone { display: none; }
+        }
 
         .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
         .stat-group { background: rgba(255,255,255,0.1); padding: 1.25rem 1rem; text-align: center; border-top: 3px solid var(--gold); }
@@ -314,6 +336,7 @@
             .section { padding: 3rem 1.15rem; }
             .hero { padding-bottom: 2rem; }
             .hero-question { font-size: 1.18rem; }
+            .hero-ticker.is-animated .hero-question { padding: 0.45rem 0.15rem; }
             .hero-hook { font-size: 1.05rem; }
             .services-grid, .guarantee-grid { grid-template-columns: 1fr; }
             .gap-banner { padding: 1.5rem 1rem 1.25rem; }
@@ -370,16 +393,19 @@
     <section class="hero" id="top">
         <div class="hero-container">
             <div class="hero-content">
-                <h1 class="hero-question hero-q1">Do you think you're too young or too old for Long-Term Care Insurance?</h1>
-                <p class="hero-question hero-q2">Contributing to a 401(k) or benefit plan and hoping Wall Street takes care of everything—including a pension for your spouse?</p>
-                <p class="hero-question hero-q3">Assuming your financial advisor will protect your assets from a 20–30% AI-debt market crash like 2008?</p>
-                <p class="hero-question hero-q4">Relying on life insurance through your job?</p>
-                <p class="hero-question hero-q5">Is your tax strategy leaving more to the IRS than to your heirs?</p>
-                <p class="hero-hook">If that's you, keep reading.</p>
-                <div class="hero-actions">
-                    <a class="btn btn-gold" href="https://calendly.com/anildimple/financial-session" target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
-                    <a class="btn btn-outline" href="#ltc">Keep Reading</a>
+                <div class="hero-ticker" id="hero-ticker">
+                    <div class="hero-ticker-window">
+                        <div class="hero-ticker-track">
+                            <h1 class="hero-question hero-q1">Do you think you're too young or too old for Long-Term Care Insurance?</h1>
+                            <p class="hero-question hero-q2">Contributing to a 401(k) or benefit plan and hoping Wall Street takes care of everything—including a pension for your spouse?</p>
+                            <p class="hero-question hero-q3">Assuming your financial advisor will protect your assets from a 20–30% AI-debt market crash like 2008?</p>
+                            <p class="hero-question hero-q4">Relying on life insurance through your job?</p>
+                            <p class="hero-question hero-q5">Is your tax strategy leaving more to the IRS than to your heirs?</p>
+                            <p class="hero-question hero-q1 hero-ticker-clone" aria-hidden="true">Do you think you're too young or too old for Long-Term Care Insurance?</p>
+                        </div>
+                    </div>
                 </div>
+                <p class="hero-hook">If that's you, keep reading.</p>
             </div>
         </div>
     </section>
@@ -390,8 +416,7 @@
                 <p><strong>Did you know?</strong> 70% of people turning 65 will need some form of long-term care — and most families still assume Medicare or health insurance will pick up the bill.</p>
             </div>
             <div class="section-header fade-in">
-                <div class="section-kicker">Section 1</div>
-                <h2>Long-Term Care / Disability Insurance</h2>
+                <h2>Long-Term Care Insurance</h2>
             </div>
             <div class="section-problem fade-in">
                 <p>Most people hear “long-term care” and picture signing up for a nursing home. That is the wrong picture. Long-term care insurance is not a nursing home plan. It is financial planning — a way to protect your family’s wealth and cover the high cost of care on your own terms, at home or wherever you choose.</p>
@@ -477,7 +502,6 @@
                 <p><strong>Did you know?</strong> Retirement can last 30+ years — longer than the career that funded it. A market drop, taxes, or simply living a long life can shrink the paycheck you thought you had.</p>
             </div>
             <div class="section-header fade-in">
-                <div class="section-kicker">Section 2</div>
                 <h2>Guaranteed Income Plan</h2>
             </div>
             <div class="section-problem fade-in">
@@ -548,7 +572,6 @@
                 <p><strong>Did you know?</strong> Job-based life insurance is a benefit that ends with the job and is not portable, inflexible, and limited in benefits.</p>
             </div>
             <div class="section-header fade-in">
-                <div class="section-kicker">Section 3</div>
                 <h2>Life Insurance</h2>
                 <p>Life insurance for which you don’t have to die — with living benefits if chronic, critical, or terminal illness shows up while you are still here.</p>
             </div>
@@ -968,6 +991,125 @@
                 toggle.setAttribute('aria-expanded', 'false');
             });
         });
+
+        (function initHeroTicker() {
+            const ticker = document.getElementById('hero-ticker');
+            if (!ticker) return;
+            const track = ticker.querySelector('.hero-ticker-track');
+            const originals = Array.from(track.querySelectorAll('.hero-question:not(.hero-ticker-clone)'));
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const dwellMs = 3000;
+            const slideMs = 700;
+            let index = 0;
+            let slotHeight = 0;
+            let timer = null;
+            let paused = false;
+            let sliding = false;
+
+            function clearTimer() {
+                if (timer) {
+                    window.clearTimeout(timer);
+                    timer = null;
+                }
+            }
+
+            function setOffset(nextIndex, animate) {
+                track.style.transition = animate ? '' : 'none';
+                track.style.transform = 'translateY(-' + (nextIndex * slotHeight) + 'px)';
+                if (!animate) {
+                    track.offsetHeight;
+                    track.style.transition = '';
+                }
+            }
+
+            function measure() {
+                ticker.classList.remove('is-animated');
+                track.style.transform = 'none';
+                originals.forEach(function (item) {
+                    item.style.minHeight = '';
+                    item.style.padding = '';
+                });
+                let tallest = 0;
+                originals.forEach(function (item) {
+                    tallest = Math.max(tallest, item.getBoundingClientRect().height);
+                });
+                const pad = window.matchMedia('(max-width: 600px)').matches ? 18 : 22;
+                slotHeight = Math.ceil(tallest + pad);
+                ticker.style.setProperty('--hero-ticker-h', slotHeight + 'px');
+                if (!reduceMotion.matches) {
+                    ticker.classList.add('is-animated');
+                    setOffset(index > originals.length ? 0 : index, false);
+                }
+            }
+
+            function schedule() {
+                clearTimer();
+                if (reduceMotion.matches || paused || document.hidden) return;
+                timer = window.setTimeout(advance, dwellMs);
+            }
+
+            function advance() {
+                if (reduceMotion.matches || paused || document.hidden || sliding) {
+                    schedule();
+                    return;
+                }
+                sliding = true;
+                index += 1;
+                setOffset(index, true);
+                window.setTimeout(function () {
+                    if (index >= originals.length) {
+                        index = 0;
+                        setOffset(0, false);
+                    }
+                    sliding = false;
+                    schedule();
+                }, slideMs + 30);
+            }
+
+            function start() {
+                measure();
+                index = 0;
+                if (!reduceMotion.matches) setOffset(0, false);
+                schedule();
+            }
+
+            ticker.addEventListener('mouseenter', function () {
+                paused = true;
+                clearTimer();
+            });
+            ticker.addEventListener('mouseleave', function () {
+                paused = false;
+                schedule();
+            });
+            ticker.addEventListener('focusin', function () {
+                paused = true;
+                clearTimer();
+            });
+            ticker.addEventListener('focusout', function () {
+                paused = false;
+                schedule();
+            });
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) clearTimer();
+                else schedule();
+            });
+            window.addEventListener('resize', function () {
+                const current = index >= originals.length ? 0 : index;
+                index = current;
+                measure();
+                if (!reduceMotion.matches) setOffset(index, false);
+            });
+            if (reduceMotion.addEventListener) {
+                reduceMotion.addEventListener('change', start);
+            } else if (reduceMotion.addListener) {
+                reduceMotion.addListener(start);
+            }
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(start);
+            } else {
+                start();
+            }
+        })();
     </script>
 </body>
 </html>
