@@ -67,39 +67,38 @@
         .nav-toggle span::before { top: -6px; }
         .nav-toggle span::after { top: 6px; }
 
-        .hero { background: linear-gradient(135deg, #003f44 0%, #00484c 100%); padding: calc(var(--header-h) + 1.35rem) 1.5rem 1.7rem; }
-        .hero-container { max-width: 1360px; margin: 0 auto; }
+        .hero { background: linear-gradient(135deg, #003f44 0%, #00484c 100%); padding: calc(var(--header-h) + 2.1rem) 1.5rem 2.4rem; min-height: 620px; display: flex; align-items: center; }
+        .hero-container { max-width: 1360px; margin: 0 auto; width: 100%; }
         .hero-content { text-align: center; max-width: 1320px; margin: 0 auto; }
-        .hero-question { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(1.18rem, 1.52vw, 1.4rem); line-height: 1.28; margin: 0 auto 0.42rem; max-width: 1320px; }
-        .hero-q1 { color: #8ef0d0; }
-        .hero-q2 { color: #fec54e; }
-        .hero-q3 { color: #d0c2ff; }
-        .hero-q4 { color: #ffad8f; }
-        .hero-q5 { color: #8ed8ff; }
-        .hero-ticker { max-width: 1320px; margin: 0 auto 0.85rem; }
+        .hero-question { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(1.38rem, 1.75vw, 1.62rem); line-height: 1.32; margin: 0 auto 0.42rem; max-width: 1320px; }
+        .hero-q1, .hero-q6 { color: #8ef0d0; }
+        .hero-q2, .hero-q7 { color: #fec54e; }
+        .hero-q3, .hero-q8 { color: #d0c2ff; }
+        .hero-q4, .hero-q9 { color: #ffad8f; }
+        .hero-q5, .hero-q10 { color: #8ed8ff; }
+        .hero-ticker { max-width: 1320px; margin: 0 auto; }
         .hero-ticker-window {
-            height: var(--hero-ticker-h, 8.1rem);
+            height: 370px;
             overflow: hidden;
             position: relative;
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
         }
         .hero-ticker-track {
             will-change: transform;
-            animation: hero-ticker-scroll 24s linear infinite;
+            animation: hero-ticker-scroll 46s linear infinite;
         }
         .hero-ticker:hover .hero-ticker-track,
         .hero-ticker:focus-within .hero-ticker-track { animation-play-state: paused; }
         .hero-ticker .hero-question {
             margin: 0;
-            padding: 0.52rem 0.4rem;
+            padding: 1.02rem 0.4rem;
         }
         .hero-ticker-set[aria-hidden="true"] { display: block; }
         @keyframes hero-ticker-scroll {
             from { transform: translateY(0); }
             to { transform: translateY(-50%); }
         }
-        .hero-hook { color: #ffffff; font-size: 1.05rem; font-weight: 800; margin: 0.15rem 0 0; }
         @media (prefers-reduced-motion: reduce) {
             .hero-ticker-window { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
             .hero-ticker-track { animation: none; transform: none; }
@@ -331,17 +330,23 @@
             .join-team-wrapper { grid-template-columns: 1fr; }
             .join-team-image img { max-height: 280px; }
         }
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 100svh;
+                padding: calc(var(--header-h) + 0.7rem) 1.15rem 0.9rem;
+                align-items: center;
+            }
+            .hero-ticker-window { height: 72svh; }
+            .hero-ticker .hero-question { padding: 1.05rem 0.25rem; font-size: 1.42rem; line-height: 1.34; }
+            @media (prefers-reduced-motion: reduce) {
+                .hero { min-height: 0; }
+                .hero-ticker-window { height: auto; }
+            }
+        }
         @media (max-width: 600px) {
             body { font-size: 16.5px; }
             .section { padding: 3rem 1.15rem; }
-            .hero { padding-bottom: 2rem; }
-            .hero-question { font-size: 1.18rem; }
-            .hero-ticker-window { height: var(--hero-ticker-h, 16.4rem); }
-            .hero-ticker .hero-question { padding: 0.46rem 0.15rem; }
-            @media (prefers-reduced-motion: reduce) {
-                .hero-ticker-window { height: auto; }
-            }
-            .hero-hook { font-size: 1.05rem; }
+            .hero-question { font-size: 1.42rem; }
             .services-grid, .guarantee-grid { grid-template-columns: 1fr; }
             .gap-banner { padding: 1.5rem 1rem 1.25rem; }
             .gap-banner .gap-sub { font-size: 1.02rem; }
@@ -406,6 +411,11 @@
                                 <p class="hero-question hero-q3">Assuming your financial advisor will protect your assets from a 20-30% AI-debt market crash like 2008?</p>
                                 <p class="hero-question hero-q4">Relying on life insurance through your job?</p>
                                 <p class="hero-question hero-q5">Is your tax strategy leaving more to the IRS than to your heirs?</p>
+                                <p class="hero-question hero-q6">Did you know Social Security benefits are at risk of a 22-25% cut?</p>
+                                <p class="hero-question hero-q7">Have you priced the real cost of your kids' dream college?</p>
+                                <p class="hero-question hero-q8">What happens to your family's assets if you don't have a Will or Living Trust in place?</p>
+                                <p class="hero-question hero-q9">Have you locked in guaranteed lifetime income you can never outlive, no matter what the market does?</p>
+                                <p class="hero-question hero-q10">Leaving an old 401(k) sitting with a former employer with no retirement income strategy?</p>
                             </div>
                             <div class="hero-ticker-set" aria-hidden="true">
                                 <p class="hero-question hero-q1">Do you think you're too young or too old for Long-Term Care Insurance?</p>
@@ -413,11 +423,15 @@
                                 <p class="hero-question hero-q3">Assuming your financial advisor will protect your assets from a 20-30% AI-debt market crash like 2008?</p>
                                 <p class="hero-question hero-q4">Relying on life insurance through your job?</p>
                                 <p class="hero-question hero-q5">Is your tax strategy leaving more to the IRS than to your heirs?</p>
+                                <p class="hero-question hero-q6">Did you know Social Security benefits are at risk of a 22-25% cut?</p>
+                                <p class="hero-question hero-q7">Have you priced the real cost of your kids' dream college?</p>
+                                <p class="hero-question hero-q8">What happens to your family's assets if you don't have a Will or Living Trust in place?</p>
+                                <p class="hero-question hero-q9">Have you locked in guaranteed lifetime income you can never outlive, no matter what the market does?</p>
+                                <p class="hero-question hero-q10">Leaving an old 401(k) sitting with a former employer with no retirement income strategy?</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <p class="hero-hook">If that's you, keep reading.</p>
             </div>
         </div>
     </section>
@@ -1004,31 +1018,6 @@
             });
         });
 
-        (function sizeHeroTicker() {
-            const ticker = document.getElementById('hero-ticker');
-            if (!ticker) return;
-            const source = ticker.querySelector('.hero-ticker-set');
-            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-            function measure() {
-                if (!source || reduceMotion.matches) {
-                    ticker.style.removeProperty('--hero-ticker-h');
-                    return;
-                }
-                const items = Array.from(source.querySelectorAll('.hero-question'));
-                if (items.length < 3) return;
-                const visible = items[0].getBoundingClientRect().height
-                    + items[1].getBoundingClientRect().height
-                    + items[2].getBoundingClientRect().height * 0.75;
-                ticker.style.setProperty('--hero-ticker-h', Math.ceil(visible) + 'px');
-            }
-
-            window.addEventListener('resize', measure);
-            if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', measure);
-            else if (reduceMotion.addListener) reduceMotion.addListener(measure);
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-            else measure();
-        })();
     </script>
 </body>
 </html>
