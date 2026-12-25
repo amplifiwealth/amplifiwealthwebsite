@@ -67,14 +67,15 @@
         .nav-toggle span::before { top: -6px; }
         .nav-toggle span::after { top: 6px; }
 
-        .hero { background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-primary) 100%); padding: calc(var(--header-h) + 2.4rem) 1.5rem 3.2rem; }
+        .hero { background: linear-gradient(135deg, #003f44 0%, #00484c 100%); padding: calc(var(--header-h) + 2.4rem) 1.5rem 3.2rem; }
         .hero-container { max-width: 1200px; margin: 0 auto; }
         .hero-kicker { display: inline-block; background: rgba(255,217,62,0.16); color: var(--gold); border: 1px solid rgba(255,217,62,0.45); padding: 0.35rem 0.9rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.1rem; }
         .hero-content { text-align: center; max-width: 1040px; margin: 0 auto; }
-        .hero h1 { font-size: clamp(2rem, 4vw, 3.05rem); color: var(--white); line-height: 1.22; margin-bottom: 1.05rem; }
-        .hero h1 em { color: var(--gold); font-style: normal; }
-        .hero-subtitle { font-size: 1.22rem; color: rgba(255,255,255,0.92); margin-bottom: 0.85rem; max-width: 860px; margin-left: auto; margin-right: auto; }
-        .hero-hook { color: var(--gold); font-size: 1.28rem; font-weight: 800; margin-bottom: 1.45rem; }
+        .hero-question { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; font-size: clamp(1.45rem, 2.7vw, 2.15rem); line-height: 1.28; margin: 0 auto 0.75rem; max-width: 980px; }
+        .hero-q1 { color: #8ef0d0; }
+        .hero-q2 { color: #fec54e; }
+        .hero-q3 { color: #ffad8f; margin-bottom: 1.15rem; }
+        .hero-hook { color: #ffffff; font-size: 1.12rem; font-weight: 800; margin-bottom: 1.45rem; }
         .hero-actions { display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; margin-bottom: 0.4rem; }
         .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 0.9rem 1.55rem; transition: transform 0.2s, background 0.2s, color 0.2s; }
         .btn:hover { transform: translateY(-1px); }
@@ -311,8 +312,8 @@
             body { font-size: 16.5px; }
             .section { padding: 3rem 1.15rem; }
             .hero { padding-bottom: 2.4rem; }
-            .hero-subtitle { font-size: 1.05rem; }
-            .hero-hook { font-size: 1.12rem; }
+            .hero-question { font-size: 1.38rem; }
+            .hero-hook { font-size: 1.05rem; }
             .services-grid, .guarantee-grid { grid-template-columns: 1fr; }
             .gap-banner { padding: 1.5rem 1rem 1.25rem; }
             .gap-banner .gap-sub { font-size: 1.02rem; }
@@ -369,8 +370,9 @@
         <div class="hero-container">
             <div class="hero-content">
                 <div class="hero-kicker">AmpliFi Wealth Services</div>
-                <h1>Do you think you're <em>too young or too old</em> for <em>Long-Term Care Insurance</em>?</h1>
-                <p class="hero-subtitle">Contributing to a 401(k) and assuming Wall Street will take care of everything? Relying on life insurance through your job?</p>
+                <h1 class="hero-question hero-q1">Do you think you're too young or too old for Long-Term Care Insurance?</h1>
+                <p class="hero-question hero-q2">Contributing to a 401(k) and assuming Wall Street will take care of everything?</p>
+                <p class="hero-question hero-q3">Relying on life insurance through your job?</p>
                 <p class="hero-hook">If that's you, keep reading.</p>
                 <div class="hero-actions">
                     <a class="btn btn-gold" href="https://calendly.com/anildimple/financial-session" target="_blank" rel="noopener noreferrer">Book a Free Consultation</a>
