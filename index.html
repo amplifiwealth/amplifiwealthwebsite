@@ -171,8 +171,16 @@
         .solution-card li { padding: 0.3rem 0; font-size: 0.98rem; color: rgba(255,255,255,0.94); }
         .pricing-note { margin-top: 1rem; font-size: 0.98rem; color: rgba(255,255,255,0.9); }
         .pricing-note strong { color: var(--gold); }
-        .quote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; margin-top: 0.7rem; }
-        .quote-pill { background: rgba(255,217,62,0.16); color: var(--white); padding: 0.55rem 0.7rem; font-size: 0.92rem; font-weight: 700; text-align: center; }
+        .quote-table { width: 100%; border-collapse: collapse; margin-top: 0.85rem; }
+        .quote-table th, .quote-table td { padding: 0.55rem 0.35rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.14); }
+        .quote-table th { color: var(--gold); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+        .quote-table td { color: var(--white); font-size: 0.98rem; font-weight: 700; }
+        .quote-table tbody tr:last-child td { border-bottom: 0; }
+        .gap-banner { background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal-primary) 100%); padding: 2rem 1.45rem 1.55rem; margin: 0 0 1.5rem; text-align: center; }
+        .gap-banner h3 { font-size: clamp(1.55rem, 3.1vw, 2.2rem); color: var(--white); line-height: 1.28; margin-bottom: 0.75rem; }
+        .gap-banner h3 em { color: var(--gold); font-style: normal; }
+        .gap-banner .gap-sub { color: rgba(255,255,255,0.94); font-size: 1.14rem; margin-bottom: 1.25rem; }
+        .gap-banner .stats-row { margin-top: 0; }
 
         .estate { background: var(--pastel-estate); border-top: 6px solid var(--logo-green); }
         .estate .section-kicker { color: var(--green-ink); }
@@ -293,7 +301,10 @@
             .section { padding: 3rem 1.15rem; }
             .hero { padding-bottom: 2.4rem; }
             .hero-subtitle { font-size: 1.05rem; }
-            .services-grid, .quote-row, .guarantee-grid { grid-template-columns: 1fr; }
+            .services-grid, .guarantee-grid { grid-template-columns: 1fr; }
+            .gap-banner { padding: 1.5rem 1rem 1.25rem; }
+            .gap-banner .gap-sub { font-size: 1.02rem; }
+            .quote-table th, .quote-table td { padding: 0.5rem 0.2rem; font-size: 0.9rem; }
             .join-benefits { flex-wrap: wrap; gap: 1rem; }
             .header-cta-group { gap: 0.4rem; }
             .header-icon-btn { width: 40px; height: 40px; }
@@ -524,6 +535,30 @@
                 <div class="plan-label">What’s your plan?</div>
                 <p>If your paycheck stops, or a serious illness hits while you are still living, who protects your family?</p>
             </div>
+            <div class="gap-banner fade-in">
+                <h3>Can a serious illness in your old age<br><em>hurt your children financially</em> during<br>your Gap Zone years?</h3>
+                <p class="gap-sub">Have you asked what your work insurance WON'T cover?</p>
+                <div class="stats-row">
+                    <div class="stat-group">
+                        <div class="stat-label-top">Protection</div>
+                        <div class="stat-number">35-Year</div>
+                        <div class="stat-label">Term Life Insurance</div>
+                        <div class="stat-label" style="font-size: 0.75rem; margin-top: 0.25rem;">Longest in the industry</div>
+                    </div>
+                    <div class="stat-group">
+                        <div class="stat-label-top">Unique Benefit</div>
+                        <div class="stat-text">Life insurance for which you don't have to die</div>
+                    </div>
+                    <div class="stat-group">
+                        <div class="stat-label-top">Coverage</div>
+                        <div class="stat-text">Living benefits - Chronic, Critical &amp; Terminal Illness</div>
+                    </div>
+                    <div class="stat-group">
+                        <div class="stat-label-top">Result</div>
+                        <div class="stat-text">Peace of mind</div>
+                    </div>
+                </div>
+            </div>
             <div class="problem-box fade-in">
                 <h3>The problem with job-based insurance</h3>
                 <ul>
@@ -543,15 +578,20 @@
             </div>
             <div class="solution-grid">
                 <div class="solution-card fade-in">
-                    <h4>35-Year Term Life Insurance</h4>
-                    <p><strong>Longest Term in the Industry</strong><br>Lock in protection through the years your family needs it most.</p>
-                    <p class="pricing-note"><strong>Affordable Premiums</strong><br>Sample quotes for $1M 35-Year Term Insurance, Super Plus</p>
-                    <div class="quote-row">
-                        <div class="quote-pill">35Y / Male = $82 pm</div>
-                        <div class="quote-pill">35Y / Female = $65 pm</div>
-                        <div class="quote-pill">40Y / Male = $120 pm</div>
-                        <div class="quote-pill">40Y / Female = $93 pm</div>
-                    </div>
+                    <h4>30-Year Term Life Insurance</h4>
+                    <p>Lock in protection through the years your family needs it most.</p>
+                    <p class="pricing-note"><strong>Affordable Premiums</strong><br>Sample quotes for $1,000,000 30-Year Term, Preferred Plus, Monthly Premium</p>
+                    <table class="quote-table">
+                        <thead>
+                            <tr><th>Age</th><th>Male</th><th>Female</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>30</td><td>$54/mo</td><td>$42/mo</td></tr>
+                            <tr><td>35</td><td>$66.14/mo</td><td>$53.06/mo</td></tr>
+                            <tr><td>40</td><td>$96.08/mo</td><td>$75.72/mo</td></tr>
+                            <tr><td>45</td><td>$152.13/mo</td><td>$118.16/mo</td></tr>
+                        </tbody>
+                    </table>
                 </div>
                 <div class="solution-card fade-in">
                     <h4>Cash Value Permanent Insurance</h4>
